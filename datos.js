@@ -18,6 +18,17 @@ const SITIO = {
   repositorio: "https://icso.udp.cl/encuesta"
 };
 
+/* ---------- REDES EN LA PORTADA ----------
+   instagramPosts: pega 3 links de posts o reels (ej. "https://www.instagram.com/p/ABC123/").
+     Instagram no permite mostrar el perfil completo; muestra posts uno a uno.
+   youtubeVideo: pega el link de un video para destacarlo en vez de la lista del canal (ej. "https://www.youtube.com/watch?v=XXXX").
+   TikTok se muestra solo: usa la cuenta de SITIO.tiktok (últimos videos). */
+const REDES = {
+  instagramPosts: [],
+  youtubeVideo: "",       /* opcional: si está vacío, se muestran los últimos videos del canal */
+  youtubeCanal: "UCoUkemlR9eRDn376uGH7nMQ"   /* ID del canal @climasocialudp (desde Metricool) */
+};
+
 /* ---------- FORMULARIO "MANTENTE AL TANTO" ----------
    Mientras "accion" esté vacío, la sección no se muestra en el sitio publicado
    (sí se ve al abrir index.html en tu computador, como vista previa). */
@@ -41,8 +52,8 @@ const serie2026 = [
   {
     cap: 3,
     fecha: "Octubre 2026",
-    titulo: "Convivencia en Chile",
-    subtitulo: "Convivir sin manual",
+    titulo: "Convivir sin manual",
+    subtitulo: "Respeto, trato y regulación de la convivencia en Chile",
     color: "#D36473",
     comunicado: B + "2026/10/Comunicado-Encuesta-ICSOH-UDP-Octubre-.pdf",
     podcast: "",
@@ -186,3 +197,5 @@ const equipo = [
   { nombre: "Pedro Valenzuela", cargo: "Sociólogo, analista de investigación del proyecto." },
   { nombre: "Constanza Pérez", cargo: "Periodista, encargada de las comunicaciones del proyecto." }
 ];
+
+/* La lista de prensa está en prensa.js */

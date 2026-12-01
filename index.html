@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clima Social · Observatorio de Desigualdades UDP</title>
-<meta name="description" content="¿Cómo está el Clima Social de Chile? Encuesta ICSOH-UDP: podcast, informes, cuestionarios y datos abiertos de cada capítulo, 2025–2026.">
+<meta name="description" content="¿Cómo está el Clima Social de Chile? Encuesta ICSOH-UDP: podcast, informes, cuestionarios, prensa y datos abiertos de cada capítulo, 2025–2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --negro:#1C1C1C; --negro-2:#262626; --beige-lt:#F3F1EC; --mandy:#D36473; --mandy-deep:#A8384A;
-    --texto:#1C1C1C; --gris:#5E5A53; --gris-osc:#CFCAC0; --linea:#DEDAD0; --blanco:#FFFFFF;
+    --negro:#1C1C1C; --negro-2:#262626; --negro-3:#141414; --beige:#E4E0D5; --beige-lt:#F3F1EC;
+    --mandy:#D36473; --mandy-acc:#BC4259; --mandy-deep:#A8384A; --amarillo:#FFD966;
+    --texto:#1C1C1C; --gris:#5E5A53; --gris-osc:#CFCAC0; --mute:#8E8A82; --linea:#DEDAD0; --blanco:#FFFFFF;
+    --lateral:220px; --alto-top:64px;
+    --geek:#ECB5BA;          /* acento de Datos abiertos: rosa claro de las láminas */
+    --geek-claro:#F4CDD1;
+    --mono:"Work Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -19,109 +24,142 @@
   a{color:inherit}
   a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mandy);outline-offset:3px}
   img{display:block;max-width:100%;height:auto}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  [id]{scroll-margin-top:72px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  [id]{scroll-margin-top:84px}
+  pre,code,kbd,samp{font-family:"Work Sans",system-ui,sans-serif}
+  [hidden]{display:none!important}
+  h1[tabindex="-1"]:focus{outline:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-  /* Header + menú */
-  header{background:var(--negro);color:#F4F4F4;position:sticky;top:0;z-index:10;border-bottom:1px solid #2C2C2C}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-  .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .marca .iso{width:40px}
-  .marca small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#B9B4A9;margin-bottom:3px;line-height:1}
-  .marca .texto{width:150px;transition:opacity .25s}
-  .marca .lockup{transition:opacity .25s}
-  body:not(.bajo) .marca .lockup{opacity:0;pointer-events:none}
-  nav a{color:#F4F4F4;text-decoration:none;font-size:14px;margin-left:22px;opacity:.85}
-  nav a:hover{opacity:1;color:var(--mandy)}
-  nav a.destacado{color:var(--mandy);opacity:1;font-weight:500}
-  .menu-btn{display:none;background:none;border:1px solid #5A5752;color:#F4F4F4;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer}
+  /* ===== Menú principal horizontal ===== */
+  header.top{background:var(--negro);position:sticky;top:0;z-index:30;border-bottom:1px solid #2C2C2C}
+  header.top .in{display:flex;align-items:center;justify-content:space-between;height:var(--alto-top);padding:0 28px;gap:20px}
+  header.top .iso-link{display:flex;align-items:center;padding:6px 0}
+  header.top .iso-link img{width:48px}
+  .nav-top{display:flex;align-items:center;gap:2px}
+  .nav-top a{color:#E6E3DC;text-decoration:none;font-size:15px;padding:9px 14px;border-radius:4px;position:relative;white-space:nowrap}
+  .nav-top a:hover{color:#fff;background:#262626}
+  .nav-top a[aria-current="page"]{color:#fff;font-weight:500}
+  .nav-top a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:3px;border-radius:2px;background:var(--mandy)}
+  .nav-top a.geek{background:var(--geek);color:var(--negro);font-weight:600;margin-left:10px;display:inline-flex;align-items:center;gap:7px}
+  .nav-top a.geek svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav-top a.geek:hover{background:var(--geek-claro);color:var(--negro)}
+  .nav-top a.geek[aria-current="page"]::after{background:#F4F4F4;bottom:-9px;left:0;right:0}
+  .nav-top a.geek .cursor{display:inline-block;width:7px;height:14px;background:var(--negro);animation:parpadeo 1.1s steps(1) infinite}
+  @keyframes parpadeo{50%{opacity:0}}
+  .menu-btn{display:none;background:none;border:1px solid #5A5752;color:#F4F4F4;font:inherit;font-size:14px;padding:7px 14px;cursor:pointer;border-radius:4px}
 
-  /* Bloque editorial oscuro: portada + podcast */
-  .editorial{background:var(--negro);color:#F4F4F4}
-  .hero{padding:40px 0 44px}
-  .hero .wrap{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
-  .logo-principal{width:230px;margin-bottom:22px}
+  /* ===== Menú lateral de apoyo (índice de la sección) ===== */
+  .app{display:grid;grid-template-columns:var(--lateral) minmax(0,1fr)}
+  .lateral{background:var(--negro);color:#F4F4F4;border-right:1px solid #2C2C2C}
+  .lateral .pegado{position:sticky;top:var(--alto-top);max-height:calc(100vh - var(--alto-top));overflow-y:auto;padding:28px 16px 24px;display:flex;flex-direction:column;gap:22px}
+  .lat-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8E8A82;font-weight:500;padding:0 10px}
+  .indice{list-style:none;display:flex;flex-direction:column;gap:1px;margin-top:10px}
+  .indice .grupo{font-size:12px;color:var(--mandy);font-weight:600;padding:12px 10px 4px;letter-spacing:.04em}
+  .indice button{font:inherit;font-size:14px;color:#CFCAC0;background:none;border:0;border-left:2px solid #333;text-align:left;width:100%;padding:7px 10px;cursor:pointer;line-height:1.3;display:flex;gap:10px}
+  .indice button b{font-weight:600;color:var(--mandy);font-variant-numeric:tabular-nums;min-width:20px}
+  .indice button:hover{color:#fff;border-left-color:#777}
+  .indice button.activo{color:#fff;border-left-color:var(--mandy);font-weight:500}
+  .vista-geek-activa .indice button.activo{border-left-color:var(--geek)}
+  .lateral .pie-lat{margin-top:auto;padding:16px 10px 0;border-top:1px solid #2C2C2C;font-size:12.5px;color:#9E998F}
+  .lateral .pie-lat a{color:#E6E3DC}
+  .redes{display:flex;gap:8px;flex-wrap:wrap}
+  .redes a{width:36px;height:36px;display:grid;place-items:center;border:1px solid #444;border-radius:50%}
+  .redes a:hover{border-color:var(--mandy);background:var(--negro-2)}
+  .redes img{width:16px;height:16px}
+  .lateral .redes{margin-bottom:12px}
+  main{min-width:0}
+
+  /* ===== Componentes comunes ===== */
   .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mandy);font-weight:500;margin-bottom:14px}
-  .hero h1{font-weight:300;font-size:clamp(30px,4vw,46px);line-height:1.1;margin-bottom:14px}
-  .hero p{max-width:520px;color:var(--gris-osc);font-size:16px}
-  .ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border:1px solid currentColor;text-decoration:none;font-size:15px;font-weight:500;border-radius:2px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border:1px solid currentColor;text-decoration:none;font-size:15px;font-weight:500;border-radius:2px;background:transparent;color:inherit;font-family:inherit;cursor:pointer}
   .btn img{width:18px;height:18px}
-  .btn.solido{background:var(--mandy);border-color:var(--mandy);color:#fff}
+  .btn.solido{background:var(--mandy-acc);border-color:var(--mandy-acc);color:#fff}
   .btn:hover{opacity:.85}
+  .ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+  .carga{display:flex;align-items:center;gap:6px;max-width:200px}
+  .carga i{flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--mandy) var(--p,60%),#D5CFC2 var(--p,60%))}
+  .carga b{width:4px;height:8px;border-radius:2px;background:var(--negro)}
+  .oscuro .carga i{background:linear-gradient(90deg,var(--mandy) var(--p,60%),#3A3A3A var(--p,60%))}
+  .oscuro .carga b{background:#F4F4F4}
+  section.clara{padding:56px 0}
+  .cabeza{margin-bottom:26px}
+  .cabeza h2,.cabeza h1{font-weight:400;font-size:32px;line-height:1.15;margin:14px 0 6px}
+  .bajada{color:var(--gris);max-width:640px}
+  .oscuro{background:var(--negro);color:#F4F4F4}
+  .oscuro .bajada{color:var(--gris-osc)}
 
-  /* Encuesta breve */
+  /* ===== INICIO ===== */
+  .hero{padding:52px 0 48px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center}
+  .logo-principal{width:min(380px,100%);margin-bottom:30px}
+  .hero h1{font-weight:300;font-size:clamp(30px,4vw,46px);line-height:1.1;margin-bottom:14px}
+  .hero p{max-width:540px;color:var(--gris-osc);font-size:16px}
   .breve{background:var(--negro-2);border:1px solid #333;border-radius:6px;padding:22px}
   .breve .mes{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mandy);font-weight:500}
   .breve h2{font-weight:400;font-size:19px;line-height:1.3;margin:6px 0 14px}
-  .opciones{display:grid;gap:8px}
-  .opciones{grid-template-columns:repeat(5,1fr)!important;gap:6px!important}
-  .opcion{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font:inherit;font-size:12px;line-height:1.2;color:#F4F4F4;background:transparent;border:1px solid #444;border-radius:4px;padding:12px 4px;cursor:pointer;text-align:center}
+  .opciones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .opcion{font-size:11px!important}
+  @media (max-width:420px){.opcion{font-size:10px!important;padding:10px 1px!important}}
+  .opcion{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;font:inherit;font-size:12px;line-height:1.2;color:#F4F4F4;background:transparent;border:1px solid #444;border-radius:4px;padding:12px 4px;cursor:pointer;text-align:center}
   .opcion svg{width:30px;height:30px;flex:none;stroke:#F4F4F4;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .opcion:hover{border-color:var(--mandy)}
   .opcion[aria-pressed="true"]{border-color:var(--mandy);background:rgba(211,100,115,.14)}
   .opcion[aria-pressed="true"] svg{stroke:var(--mandy)}
   .breve .gracias{font-size:14px;color:var(--gris-osc);margin-top:14px;min-height:1.4em}
 
-  /* Barra de carga como divisor (recurso de marca) */
-  .carga{display:flex;align-items:center;gap:6px;max-width:200px}
-  .carga i{flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--mandy) var(--p,60%),#D5CFC2 var(--p,60%))}
-  .carga b{width:4px;height:8px;border-radius:2px;background:var(--negro)}
-  .editorial .carga i,.suscribe .carga i{background:linear-gradient(90deg,var(--mandy) var(--p,60%),#3A3A3A var(--p,60%))}
-  .editorial .carga b,.suscribe .carga b{background:#F4F4F4}
-
-  /* Podcast destacado */
-  .podcast{padding:0 0 48px}
-  .podcast .grid{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center;border-top:1px solid #333;padding-top:40px}
+  .podcast{padding:0 0 52px}
+  .podcast .grid{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center;border-top:1px solid #333;padding-top:44px}
   .podcast h2{font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:14px 0 12px}
   .podcast p{color:var(--gris-osc);max-width:440px}
   .podcast .btn{font-size:14px;padding:10px 16px;color:#F4F4F4;border-color:#5A5752}
-  .podcast .btn.solido{border-color:var(--mandy)}
+  .podcast .btn.solido{border-color:var(--mandy-acc)}
   .reproductor{width:100%;border:0;border-radius:12px;display:block}
 
-  /* Secciones claras */
-  section.clara{padding:52px 0}
-  .cabeza{margin-bottom:24px}
-  .cabeza h2{font-weight:400;font-size:30px;margin:14px 0 6px}
-  .bajada{color:var(--gris);max-width:640px}
+  /* Redes: gadgets */
+  .redes-dest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+  .gadget{border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .gadget .tope{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--linea)}
+  .gadget .red{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  .gadget .red .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+  .gadget .red .ico img{width:18px;height:18px}
+  .gadget .red small{display:block;font-weight:400;font-size:12.5px;color:var(--gris)}
+  .gadget .seguir{font-size:13px;font-weight:500;text-decoration:none;padding:7px 14px;border-radius:999px;background:var(--negro);color:#fff;white-space:nowrap}
+  .gadget .seguir:hover{background:var(--mandy-acc)}
+  .gadget .cuerpo-g{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:center;height:560px;overflow:hidden}
+  .gadget.youtube .ico{background:#FF0000}
+  .gadget.youtube{border-color:#1C1C1C;box-shadow:6px 6px 0 #FF0000}
+  .yt-lista{width:100%;height:100%;border:0;border-radius:6px;background:#000}
+  .gadget.tiktok .ico{background:#000}
+  .gadget.instagram .ico{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF)}
+  .gadget.tiktok{border-color:#1C1C1C;box-shadow:6px 6px 0 #25F4EE}
+  .gadget.instagram{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(45deg,#F58529,#DD2A7B,#8134AF) border-box}
+  .gadget .tiktok-embed{margin:0 auto!important;max-width:100%!important;min-width:0!important}
+  .gadget .cuerpo-g iframe{max-width:100%}
+  .ig-posts{display:flex;flex-direction:column;gap:10px;overflow-y:auto;height:100%}
+  .ig-posts iframe{width:100%;min-height:520px;border:0;border-radius:6px;background:var(--beige-lt)}
+  .respaldo{text-align:center;color:var(--gris);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .respaldo .grilla-falsa{display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+  .respaldo .grilla-falsa i{height:64px;border-radius:4px;background:var(--beige)}
+  .respaldo .grilla-falsa i:nth-child(3n+2){background:var(--mandy);opacity:.75}
+  .respaldo .grilla-falsa i:nth-child(4n){background:var(--negro)}
+  .respaldo strong{color:var(--texto);font-weight:600;font-size:16px}
+  .nota-previa{font-size:12px;background:#FFF6D6;border:1px dashed #C9A93A;color:#5C4A0C;padding:8px 10px;border-radius:4px;text-align:left;max-width:360px}
+  .redes-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .mini{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--linea);border-radius:10px;text-decoration:none;background:#fff;transition:transform .15s,box-shadow .15s}
+  .mini:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(28,28,28,.08)}
+  .mini .ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .mini .ico img{width:18px;height:18px}
+  .mini b{display:block;font-weight:600;font-size:15px}
+  .mini span{font-size:13px;color:var(--gris)}
+  .yt-embed{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:12px}
 
-  /* Pestañas de series */
-  .pestanas{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin-bottom:20px}
-  .pestana{font:inherit;font-size:15px;font-weight:500;color:var(--gris);background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;margin-bottom:-1px;cursor:pointer}
-  .pestana:hover{color:var(--texto)}
-  .pestana[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--mandy)}
-  .pestana small{font-weight:400;color:var(--gris);margin-left:6px}
-  .panel .bajada{margin-bottom:16px;font-size:15px}
-
-  /* Fichas de capítulo en grilla */
-  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-  .cap{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
-  .cap:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,28,28,.08)}
-  .cap .top{background:var(--negro);color:#F4F4F4;padding:14px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-  .cap .num{font-size:44px;font-weight:300;line-height:.9;color:var(--mandy);letter-spacing:-.02em}
-  .cap .fecha{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc);text-align:right}
-  .cap .carga-cap{height:4px;background:linear-gradient(90deg,var(--mandy) var(--p),#3A3A3A var(--p))}
-  .cap .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .cap h3{font-weight:500;font-size:18px;line-height:1.25}
-  .cap .sub{color:var(--gris);font-size:14px;line-height:1.4}
-  .cap .acciones{margin-top:auto;padding-top:14px}
-  .acciones{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .doc{font-size:13px;padding:7px 11px;border:1px solid #CFCAC0;text-decoration:none;background:transparent;white-space:nowrap;border-radius:2px}
-  .doc:hover{border-color:var(--negro)}
-  .doc.principal{background:var(--negro);color:#fff;border-color:var(--negro);font-weight:500}
-  .doc.principal:hover{background:var(--mandy);border-color:var(--mandy)}
-  .doc.escuchar{border-color:var(--mandy);color:var(--mandy-deep);font-weight:500}
-  .doc.escuchar:hover{background:var(--mandy);color:#fff}
-  .mas-docs{padding:0 18px 14px}
-  .mas-docs summary{list-style:none;cursor:pointer;font-size:13px;color:var(--gris);display:inline-flex;gap:6px;align-items:center}
-  .mas-docs summary::-webkit-details-marker{display:none}
-  .mas-docs summary::after{content:"+";font-size:16px;line-height:1;transition:transform .2s}
-  .mas-docs[open] summary::after{transform:rotate(45deg)}
-  .mas-docs summary:hover{color:var(--texto)}
-  .mas-docs .acciones{margin-top:10px}
-  .panel-2025 .cap .top{background:var(--beige-lt);color:var(--texto)}
-  .panel-2025 .cap .fecha{color:var(--gris)}
-  .panel-2025 .cap .carga-cap{background:linear-gradient(90deg,var(--mandy) var(--p),#D5CFC2 var(--p))}
+  /* Equipo compacto (solo portada) */
+  .equipo-corto{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px}
+  .equipo-corto span{font-size:14px;padding:7px 14px;border:1px solid var(--linea);border-radius:999px;background:#fff}
+  .link-flecha{font-weight:500;color:var(--mandy-acc);text-decoration:none;font-size:15px}
+  .link-flecha:hover{text-decoration:underline}
 
   /* Mantente al tanto */
   .suscribe{background:var(--negro);color:#F4F4F4;border-radius:6px;padding:40px;display:grid;grid-template-columns:4fr 7fr;gap:40px}
@@ -133,194 +171,543 @@
   .form input,.form select{font:inherit;font-size:15px;color:var(--texto);background:#fff;border:1px solid #fff;border-radius:2px;padding:10px 12px;width:100%}
   .form .check{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45}
   .form .check input{width:auto;margin-top:3px;accent-color:var(--mandy)}
-  .form button{font:inherit;font-weight:500;font-size:15px;background:var(--mandy);color:#fff;border:0;border-radius:2px;padding:12px 22px;cursor:pointer;justify-self:start}
-  .form button:hover{opacity:.9}
+  .form button{font:inherit;font-weight:500;font-size:15px;background:var(--mandy-acc);color:#fff;border:0;border-radius:2px;padding:12px 22px;cursor:pointer;justify-self:start}
   .form .estado{font-size:14px;color:var(--mandy);align-self:center}
   .opc{color:#8E8A82}
 
-  /* Equipo */
-  .equipo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 28px}
-  .persona h4{font-weight:500;font-size:17px;margin-bottom:4px}
-  .persona p{font-size:13px;color:var(--gris);line-height:1.45}
+  /* ===== CAPÍTULOS ===== */
+  .pestanas{display:inline-flex;gap:4px;background:var(--beige-lt);padding:4px;border-radius:8px;margin-bottom:22px}
+  .pestana{font:inherit;font-size:15px;font-weight:500;color:var(--gris);background:transparent;border:0;padding:10px 18px;border-radius:6px;cursor:pointer;border-bottom:3px solid transparent}
+  .pestana:hover{color:var(--texto);background:#EAE6DC}
+  .pestana[aria-selected="true"]{color:#fff;background:var(--negro);border-bottom-color:var(--mandy);box-shadow:0 2px 6px rgba(28,28,28,.18)}
+  .pestana small{font-weight:400;opacity:.75;margin-left:6px}
+  .panel .bajada{margin-bottom:18px;font-size:15px}
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .cap{background:var(--blanco);border:1px solid var(--linea);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .cap:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(28,28,28,.08)}
+  .cap .top{background:var(--negro);color:#F4F4F4;padding:14px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .num{font-family:"Work Sans",sans-serif;font-weight:600;font-size:44px;line-height:.9;color:var(--mandy);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .cap .fecha{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris-osc);text-align:right}
+  .cap .fecha b{font-weight:600}
+  .cap .carga-cap{height:4px;background:linear-gradient(90deg,var(--mandy) var(--p),#3A3A3A var(--p))}
+  .cap .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .cap h3{font-weight:500;font-size:18px;line-height:1.25}
+  .cap .sub{color:var(--gris);font-size:14px;line-height:1.4}
+  .cap .acciones{margin-top:auto;padding-top:14px}
+  .acciones{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .doc{font-size:13px;padding:7px 11px;border:1px solid #CFCAC0;text-decoration:none;background:transparent;white-space:nowrap;border-radius:2px;min-height:34px;display:inline-flex;align-items:center}
+  .doc:hover{border-color:var(--negro)}
+  .doc.principal{background:var(--negro);color:#fff;border-color:var(--negro);font-weight:500}
+  .doc.principal:hover{background:var(--mandy-acc);border-color:var(--mandy-acc)}
+  .doc.escuchar{border-color:var(--mandy-acc);color:var(--mandy-deep);font-weight:500}
+  .doc.escuchar:hover{background:var(--mandy-acc);color:#fff}
+  .mas-docs{padding:0 18px 14px}
+  .mas-docs summary{list-style:none;cursor:pointer;font-size:13px;color:var(--gris);display:inline-flex;gap:6px;align-items:center}
+  .mas-docs summary::-webkit-details-marker{display:none}
+  .mas-docs summary::after{content:"+";font-size:16px;line-height:1;transition:transform .2s}
+  .mas-docs[open] summary::after{transform:rotate(45deg)}
+  .mas-docs .acciones{margin-top:10px}
+  .panel-2025 .cap .top{background:var(--beige-lt);color:var(--texto)}
+  .panel-2025 .cap .fecha{color:var(--gris)}
+  .panel-2025 .cap .carga-cap{background:linear-gradient(90deg,var(--mandy) var(--p),#D5CFC2 var(--p))}
 
-  /* Pie (negro) con pie de firma institucional y redes */
+  /* ===== PRENSA ===== */
+  .prensa-hero{padding:52px 0 40px}
+  .prensa-hero h1{font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.1;margin:14px 0 10px}
+  .cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#333;border:1px solid #333;border-radius:8px;overflow:hidden;margin-top:30px}
+  .cifras div{background:var(--negro);padding:20px 20px 18px}
+  .cifras b{display:block;font-weight:600;font-size:clamp(30px,4vw,42px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+  .cifras b em{font-style:normal;color:var(--mandy)}
+  .cifras span{font-size:13px;color:var(--gris-osc)}
+  .cinta{background:var(--mandy-acc);color:#fff;overflow:hidden;white-space:nowrap;border-top:1px solid #000;border-bottom:1px solid #000}
+  .cinta .pista{display:inline-flex;gap:48px;padding:13px 0;animation:cinta 60s linear infinite}
+  .cinta:hover .pista{animation-play-state:paused}
+  .cinta a{color:#fff;text-decoration:none;font-size:15px}
+  .cinta a b{font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;margin-right:10px;opacity:.9}
+  .cinta a:hover{text-decoration:underline}
+  @keyframes cinta{to{transform:translateX(-50%)}}
+  .prensa-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:34px}
+  .bloque-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--gris);margin-bottom:12px}
+  .muro{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .muro button{font:inherit;border:1px solid var(--linea);background:#fff;border-radius:4px;padding:6px 12px;cursor:pointer;color:var(--texto);line-height:1.1}
+  .muro button:hover,.muro button[aria-pressed="true"]{border-color:var(--negro);background:var(--negro);color:#fff}
+  .muro button sup{font-size:11px;color:var(--mandy-acc);margin-left:3px;font-weight:600}
+  .muro button[aria-pressed="true"] sup{color:var(--geek)}
+  .barras-cap{display:flex;flex-direction:column;gap:6px}
+  .barras-cap button{font:inherit;display:grid;grid-template-columns:88px 1fr 28px;align-items:center;gap:10px;background:none;border:0;cursor:pointer;text-align:left;font-size:13px;color:var(--gris);padding:2px 0}
+  .barras-cap button i{height:12px;border-radius:6px;background:var(--beige);position:relative;overflow:hidden}
+  .barras-cap button i::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--mandy);border-radius:6px}
+  .barras-cap button b{font-weight:600;color:var(--texto);text-align:right}
+  .barras-cap button:hover,.barras-cap button[aria-pressed="true"]{color:var(--texto)}
+  .barras-cap button[aria-pressed="true"] i::after{background:var(--negro)}
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;background:var(--beige-lt);border-radius:8px;margin-bottom:22px}
+  .filtros input,.filtros select{font:inherit;font-size:14px;border:1px solid var(--linea);background:#fff;border-radius:4px;padding:9px 12px}
+  .filtros input{flex:1;min-width:200px}
+  .filtros .limpiar{font:inherit;font-size:13px;background:none;border:0;color:var(--mandy-acc);cursor:pointer;text-decoration:underline}
+  .filtros .cuenta{font-size:13px;color:var(--gris);margin-left:auto}
+  .mes-grupo h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:500;padding:18px 0 8px;border-bottom:1px solid var(--linea)}
+  .aparicion{display:grid;grid-template-columns:64px 110px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea);text-decoration:none}
+  a.aparicion:hover .tit{color:var(--mandy-acc)}
+  .aparicion .dia{font-weight:600;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+  .aparicion .dia small{display:block;font-size:11px;font-weight:400;color:var(--gris);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+  .aparicion .tipo{font-size:12px;display:inline-flex;align-items:center;gap:6px;color:var(--gris)}
+  .aparicion .tipo svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .aparicion .medio{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .aparicion .tit{font-size:16px;line-height:1.35;transition:color .15s}
+  .aparicion .nota-t{font-size:12.5px;color:var(--gris)}
+  .aparicion .ext{color:var(--mandy-acc);font-size:13px}
+  .aparicion .etq{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--beige-lt);color:var(--gris);white-space:nowrap}
+  .aparicion .ej{font-size:10.5px;background:#FFF6D6;color:#5C4A0C;border:1px dashed #C9A93A;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+  .ver-mas{margin-top:22px}
+  .vacio{padding:40px;text-align:center;color:var(--gris);border:1px dashed var(--linea);border-radius:8px}
+
+  /* ===== DATOS ABIERTOS (geek) ===== */
+  .vista-datos{background:var(--negro-3);color:#E8E4DA;font-family:var(--mono);min-height:100vh}
+  .vista-datos .wrap{padding-top:44px;padding-bottom:60px}
+  .vista-datos h1,.vista-datos h2{font-family:var(--mono);font-weight:600;letter-spacing:-.02em}
+  .vista-datos h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:10px 0 8px}
+  .vista-datos h1 .am{color:var(--geek)}
+  .vista-datos h2{font-size:15px;color:var(--geek);margin:44px 0 14px;text-transform:lowercase}
+  .vista-datos h2::before{content:"## ";color:#6E6A62}
+  .vista-datos p{font-size:14px;color:#B9B4A9;max-width:720px}
+  .etiqueta-geek{display:inline-block;font-size:12px;background:var(--geek);color:var(--negro);padding:3px 8px;font-weight:600}
+  .terminal{background:#0A0A0A;border:1px solid #2E2E2E;border-radius:10px;overflow:hidden;margin-top:26px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .terminal .barra{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#1A1A1A;border-bottom:1px solid #2E2E2E;font-size:12px;color:#8E8A82}
+  .terminal .barra i{width:11px;height:11px;border-radius:50%;background:#FF5F57}
+  .terminal .barra i:nth-child(2){background:#FEBC2E}.terminal .barra i:nth-child(3){background:#28C840}
+  .terminal .barra span{margin-left:10px}
+  .terminal pre{padding:18px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.75;white-space:pre-wrap;min-height:220px;color:#E8E4DA}
+  .terminal .pr{color:var(--geek)}
+  .terminal .ok{color:#7BD88F}
+  .terminal .co{color:#6E6A62}
+  .terminal .cur{display:inline-block;width:9px;height:17px;background:var(--geek);vertical-align:text-bottom;animation:parpadeo 1.1s steps(1) infinite}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+  .stats div{border:1px solid #2E2E2E;border-radius:6px;padding:14px}
+  .stats b{display:block;font-size:28px;font-weight:600;color:var(--geek);line-height:1;font-variant-numeric:tabular-nums}
+  .stats span{font-size:11.5px;color:#8E8A82;text-transform:lowercase}
+  .grep{display:flex;align-items:center;gap:10px;border:1px solid #3A3A3A;border-radius:6px;padding:10px 14px;background:#0A0A0A}
+  .grep label{color:var(--geek);white-space:nowrap;font-size:14px}
+  .grep input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:14px;outline:none;min-width:80px}
+  .grep kbd{font-family:var(--mono);font-size:11px;border:1px solid #444;border-radius:3px;padding:1px 6px;color:#8E8A82}
+  .grep:focus-within{border-color:var(--geek)}
+  .tabla-wrap{overflow-x:auto;margin-top:14px;border:1px solid #2E2E2E;border-radius:6px}
+  table.cat{width:100%;border-collapse:collapse;font-size:13px}
+  table.cat th{text-align:left;font-weight:600;color:#8E8A82;padding:10px 12px;border-bottom:1px solid #2E2E2E;white-space:nowrap;background:#121212;position:sticky;top:0}
+  table.cat td{padding:10px 12px;border-bottom:1px solid #222;vertical-align:top}
+  table.cat tr:hover td{background:#181818}
+  table.cat .id{color:var(--geek);white-space:nowrap}
+  table.cat .tema{color:#fff;min-width:200px;font-family:"Work Sans",sans-serif;font-size:14px}
+  table.cat .fe{color:#8E8A82;white-space:nowrap}
+  .archivos{display:flex;flex-wrap:wrap;gap:6px}
+  .arch{display:inline-flex;align-items:stretch;border:1px solid #3A3A3A;border-radius:4px;overflow:hidden;font-size:12px}
+  .arch a{padding:5px 8px;text-decoration:none;color:var(--geek);white-space:nowrap}
+  .arch a:hover{background:var(--geek);color:var(--negro)}
+  .arch a em{font-style:normal;color:#8E8A82;margin-left:4px}
+  .arch a:hover em{color:var(--negro)}
+  .arch.base{border-color:var(--geek)}
+  .arch.base a:first-child{background:var(--geek);color:var(--negro);font-weight:600}
+  .arch.base a:first-child em{color:#6B3F45}
+  .arch.base a:first-child:hover{background:var(--geek-claro);color:var(--negro)}
+  .arch button{background:#1A1A1A;border:0;border-left:1px solid #3A3A3A;color:#8E8A82;cursor:pointer;padding:0 7px;font:inherit;font-size:12px}
+  .arch button:hover{color:#fff}
+  .sin{color:#4A4A4A}
+  .snip-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  .snip-ctrl select{font:inherit;font-size:13px;background:#0A0A0A;color:#fff;border:1px solid #3A3A3A;border-radius:4px;padding:8px 10px}
+  .lenguajes{display:inline-flex;border:1px solid #3A3A3A;border-radius:4px;overflow:hidden}
+  .lenguajes button{font:inherit;font-size:13px;background:transparent;color:#B9B4A9;border:0;padding:8px 14px;cursor:pointer}
+  .lenguajes button[aria-selected="true"]{background:var(--geek);color:var(--negro);font-weight:600}
+  .codigo{position:relative;background:#0A0A0A;border:1px solid #2E2E2E;border-radius:6px}
+  .codigo pre{padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7;color:#E8E4DA}
+  .codigo .copiar{position:absolute;top:10px;right:10px;font:inherit;font-size:12px;background:#1A1A1A;color:#E8E4DA;border:1px solid #3A3A3A;border-radius:4px;padding:5px 10px;cursor:pointer}
+  .codigo .copiar:hover{border-color:var(--geek);color:var(--geek)}
+  .tok-c{color:#6E6A62}.tok-s{color:#7BD88F}.tok-k{color:#FF8FA0}
+  .btn-geek{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:600;background:var(--geek);color:var(--negro);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;text-decoration:none}
+  .btn-geek:hover{background:var(--geek-claro)}
+  .vista-datos details{margin-top:12px;border:1px solid #2E2E2E;border-radius:6px}
+  .vista-datos summary{cursor:pointer;padding:10px 14px;font-size:13px;color:#B9B4A9}
+  .vista-datos details pre{max-height:360px;overflow:auto;padding:14px;font-size:12px;border-top:1px solid #2E2E2E;color:#B9B4A9}
+  .aviso-geek{margin-top:40px;padding:14px 16px;border-left:3px solid var(--geek);background:#121212;font-size:13px;color:#B9B4A9}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--geek);color:var(--negro);font-family:var(--mono);font-size:13px;font-weight:600;padding:9px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+  .toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== EQUIPO ===== */
+  .equipo{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .persona{border:1px solid var(--linea);border-radius:8px;padding:20px;background:#fff}
+  .persona .ini{width:44px;height:44px;border-radius:50%;background:var(--negro);color:var(--mandy);display:grid;place-items:center;font-weight:600;font-size:16px;margin-bottom:14px}
+  .persona h3{font-weight:500;font-size:17px;margin-bottom:6px}
+  .persona p{font-size:13.5px;color:var(--gris);line-height:1.5}
+
+  /* ===== Pie ===== */
   footer{background:var(--negro);color:#B9B4A9;font-size:14px}
   .pie-logos{padding:40px 0 28px;border-bottom:1px solid #2E2E2E}
   .pie-logos picture,.pie-logos img{width:100%;max-width:880px}
   .pie-final{padding:22px 0}
   .pie-final .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
   .pie-final .marca-pie{display:flex;align-items:center;gap:14px}
-  .pie-final .marca-pie img{width:160px}
+  .pie-final .marca-pie img{width:150px}
   footer a{color:#F4F4F4}
-  .redes{display:flex;gap:10px}
-  .redes a{width:40px;height:40px;display:grid;place-items:center;border:1px solid #444;border-radius:50%}
-  .redes a:hover{border-color:var(--mandy);background:var(--negro-2)}
-  .redes img{width:18px;height:18px}
 
-  @media (max-width:760px){
+  /* ===== Responsivo ===== */
+  @media (max-width:1100px){
+    .hero .wrap{grid-template-columns:1fr}
+    .redes-dest{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .prensa-cols{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:1180px){ .lateral{display:none} .app{grid-template-columns:1fr} }
+  @media (max-width:900px){
+    :root{--alto-top:58px}
+    header.top .in{padding:0 18px}
     .menu-btn{display:block}
-    .marca small{display:none}
-    nav{display:none;position:absolute;top:60px;left:0;right:0;background:var(--negro);border-top:1px solid #333;padding:8px 24px 16px}
-    nav.abierto{display:block}
-    nav a{display:block;margin:0;padding:12px 0;font-size:16px;border-bottom:1px solid #2E2E2E}
-    .hero{padding:40px 0}
-    .hero .wrap{grid-template-columns:1fr;gap:32px}
-    .logo-principal{width:220px}
+    .nav-top{display:none;position:absolute;top:var(--alto-top);left:0;right:0;background:var(--negro);border-top:1px solid #333;padding:8px 18px 16px;flex-direction:column;align-items:stretch}
+    .nav-top.abierto{display:flex}
+    .nav-top a{padding:13px 4px;border-bottom:1px solid #2E2E2E;border-radius:0;font-size:16px}
+    .nav-top a[aria-current="page"]::after{left:auto;right:4px;top:50%;bottom:auto;width:8px;height:8px;border-radius:50%;transform:translateY(-50%)}
+    .nav-top a.geek{margin:12px 0 0;padding:12px 14px;border-radius:4px;border:0}
+    .wrap{padding:0 22px}
+  }
+  @media (max-width:760px){
+    .hero{padding:36px 0}
+    .logo-principal{width:min(280px,100%)}
     .podcast .grid,.suscribe,.form{grid-template-columns:1fr}
-    .opciones{grid-template-columns:repeat(5,1fr)!important}
     .opcion{font-size:11px;padding:10px 2px}
-    .podcast .grid{gap:28px;padding-top:40px}
+    .podcast .grid{gap:28px;padding-top:36px}
     .suscribe{padding:28px 22px;gap:24px}
-    .pestana{padding:10px 12px}
+    .cifras{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .aparicion{grid-template-columns:52px 1fr;gap:6px 14px}
+    .aparicion .tipo,.aparicion .etq{grid-column:2}
+    .aparicion .dia{grid-row:span 3}
+    .redes-dest{grid-template-columns:1fr}
+    .gadget .cuerpo-g{height:auto;min-height:0}
+    .gadget.youtube .cuerpo-g{height:auto;aspect-ratio:16/10}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="marca" href="#inicio" aria-label="Clima Social, Observatorio de Desigualdades UDP">
-      <img class="iso" src="img/isotipo-blanco.png" alt="" width="40" height="15">
-      <span class="lockup"><small>Observatorio de Desigualdades</small><img class="texto" src="img/logo-clima-texto-blanco.png" alt="Clima Social" width="150" height="15"></span>
-    </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
-    <nav id="menu" aria-label="Secciones">
-      <a href="#podcast" class="destacado">Podcast</a>
-      <a href="#capitulos">Capítulos</a>
-      <a href="#equipo">Equipo</a>
+<header class="top">
+  <div class="in">
+    <a class="iso-link" href="#/inicio" aria-label="Clima Social, inicio"><img src="img/isotipo-blanco.png" alt="" width="48" height="18"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-top">Menú</button>
+    <nav class="nav-top" id="nav-top" aria-label="Menú principal">
+      <a href="#/inicio" data-ruta="inicio">Inicio</a>
+      <a href="#/inicio/podcast" data-ruta="podcast">Podcast</a>
+      <a href="#/capitulos" data-ruta="capitulos">Capítulos</a>
+      <a href="#/prensa" data-ruta="prensa">Prensa</a>
+      <a href="#/equipo" data-ruta="equipo">Equipo</a>
+      <a href="#/datos" data-ruta="datos" class="geek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>Datos abiertos<span class="cursor" aria-hidden="true"></span></a>
     </nav>
   </div>
 </header>
 
-<div class="editorial">
-  <div class="hero" id="inicio">
-    <div class="wrap">
+<div class="app">
+  <aside class="lateral" aria-label="Índice de la sección">
+    <div class="pegado">
       <div>
-        <img class="logo-principal" src="img/logo-clima-paraguas.png" alt="Clima Social · Encuesta ICSOH-UDP" width="280" height="89">
-        <p class="eyebrow">Observatorio de Desigualdades UDP</p>
-        <h1>¿Cómo está el Clima Social de Chile?</h1>
-        <p>Encuesta periódica sobre emociones, percepciones y preferencias de la ciudadanía en Chile. Cada capítulo publica su informe, cuestionario y datos abiertos, y lo conversamos en un podcast.</p>
-        <div class="ctas">
-          <a class="btn solido" href="#podcast">Escuchar el podcast</a>
-          <a class="btn" href="#capitulos">Ver capítulos</a>
+        <p class="lat-t" id="lat-titulo">En esta sección</p>
+        <ul class="indice" id="indice"></ul>
+      </div>
+      <div class="pie-lat">
+        <div class="redes" id="redes-lat"></div>
+        Documentos: <a href="https://icso.udp.cl/encuesta" target="_blank" rel="noopener">icso.udp.cl/encuesta</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- ================= INICIO ================= -->
+    <div class="vista" data-vista="inicio">
+      <div class="oscuro">
+        <div class="hero">
+          <div class="wrap">
+            <div>
+              <img class="logo-principal" src="img/logo-clima-horizontal-blanco.png" alt="Clima Social" width="1175" height="116">
+              <p class="eyebrow">Encuesta ICSOH-UDP</p>
+              <h1 tabindex="-1">¿Cómo está el Clima Social de Chile?</h1>
+              <p>Encuesta periódica sobre emociones, percepciones y preferencias de la ciudadanía en Chile. Cada capítulo reúne su informe, cuestionario y datos abiertos, y lo conversamos en un podcast.</p>
+              <div class="ctas">
+                <a class="btn solido" href="#/inicio/podcast">Escuchar el podcast</a>
+                <a class="btn" href="#/capitulos">Ver capítulos</a>
+              </div>
+            </div>
+            <div class="breve" id="encuesta-breve" hidden>
+              <p class="mes" id="breve-mes"></p>
+              <h2 id="breve-pregunta"></h2>
+              <div class="opciones" id="breve-opciones" role="group" aria-labelledby="breve-pregunta"></div>
+              <p class="gracias" id="breve-estado" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <section id="podcast" class="podcast" aria-labelledby="pod-titulo">
+          <div class="wrap grid">
+            <div>
+              <div class="carga" style="--p:70%"><i></i><b></b></div>
+              <h2 id="pod-titulo">Podcast<br>«¿Qué dicen los datos?»</h2>
+              <p>Investigadoras e investigadores de la encuesta conversan sobre los resultados de cada capítulo.</p>
+              <div class="ctas" id="links-podcast"></div>
+            </div>
+            <div id="reproductor-podcast"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="clara" id="redes-sec" aria-labelledby="redes-titulo">
+        <div class="wrap">
+          <div class="cabeza">
+            <div class="carga" style="--p:50%"><i></i><b></b></div>
+            <h2 id="redes-titulo">Clima Social en redes</h2>
+            <p class="bajada">Los resultados de cada capítulo, en formato corto.</p>
+          </div>
+          <div class="redes-dest">
+            <article class="gadget instagram" id="g-instagram">
+              <div class="tope">
+                <div class="red"><span class="ico"><img src="https://cdn.simpleicons.org/instagram/white" alt="" width="18" height="18"></span><span>Instagram<small id="ig-handle"></small></span></div>
+                <a class="seguir" id="ig-seguir" target="_blank" rel="noopener">Seguir</a>
+              </div>
+              <div class="cuerpo-g" id="ig-cuerpo"></div>
+            </article>
+            <article class="gadget tiktok" id="g-tiktok">
+              <div class="tope">
+                <div class="red"><span class="ico"><img src="https://cdn.simpleicons.org/tiktok/white" alt="" width="18" height="18"></span><span>TikTok<small id="tt-handle"></small></span></div>
+                <a class="seguir" id="tt-seguir" target="_blank" rel="noopener">Seguir</a>
+              </div>
+              <div class="cuerpo-g" id="tt-cuerpo"></div>
+            </article>
+            <article class="gadget youtube" id="g-youtube">
+              <div class="tope">
+                <div class="red"><span class="ico"><img src="https://cdn.simpleicons.org/youtube/white" alt="" width="18" height="18"></span><span>YouTube<small id="yt-handle"></small></span></div>
+                <a class="seguir" id="yt-seguir" target="_blank" rel="noopener">Suscribirse</a>
+              </div>
+              <div class="cuerpo-g" id="yt-cuerpo"></div>
+            </article>
+          </div>
+          <div class="redes-mini" id="redes-mini"></div>
+        </div>
+      </section>
+
+      <section class="clara" id="equipo-sec" style="padding-top:0" aria-labelledby="eqc-titulo">
+        <div class="wrap">
+          <div class="cabeza" style="margin-bottom:10px">
+            <div class="carga" style="--p:60%"><i></i><b></b></div>
+            <h2 id="eqc-titulo">Equipo</h2>
+            <p class="bajada">Instituto de Investigación en Ciencias Sociales y Humanidades (ICSOH), Universidad Diego Portales.</p>
+          </div>
+          <div class="equipo-corto" id="equipo-corto"></div>
+          <a class="link-flecha" href="#/equipo">Conoce al equipo →</a>
+        </div>
+      </section>
+
+      <section id="suscribete" class="clara" hidden style="padding-top:0">
+        <div class="wrap">
+          <div class="suscribe oscuro">
+            <div>
+              <div class="carga" style="--p:60%"><i></i><b></b></div>
+              <h2>Mantente al tanto</h2>
+              <p>Te avisamos cuando salga un nuevo capítulo, informe o episodio del podcast. Sin spam.</p>
+            </div>
+            <form class="form" id="form-suscribe" novalidate>
+              <label>Nombre y apellido<input name="nombre" autocomplete="name" required></label>
+              <label>Correo electrónico<input name="correo" type="email" autocomplete="email" required></label>
+              <label class="ancho">Relación con el tema
+                <select name="relacion" required>
+                  <option value="">Elige una opción</option>
+                  <option>Estudiante de pregrado</option><option>Estudiante de posgrado</option>
+                  <option>Académico/a o investigador/a</option><option>Periodista o medio de comunicación</option>
+                  <option>Sector público</option><option>Organización de la sociedad civil</option>
+                  <option>Sector privado</option><option>Otro</option>
+                </select>
+              </label>
+              <label><span>Institución u organización <span class="opc">(opcional)</span></span><input name="institucion" autocomplete="organization"></label>
+              <label><span>Cargo o carrera <span class="opc">(opcional)</span></span><input name="cargo" autocomplete="organization-title"></label>
+              <label class="check ancho"><input type="checkbox" name="acepto" required> Acepto recibir correos de Clima Social y que mis datos se usen solo para este fin. Puedo darme de baja cuando quiera.</label>
+              <button type="submit">Suscribirme</button>
+              <p class="estado" id="estado-form" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= CAPÍTULOS ================= -->
+    <div class="vista" data-vista="capitulos" hidden>
+      <section class="clara">
+        <div class="wrap">
+          <div class="cabeza">
+            <div class="carga" style="--p:40%"><i></i><b></b></div>
+            <h1 tabindex="-1">Capítulos</h1>
+            <p class="bajada">Cada capítulo reúne informe, Infocus, cuestionario, tablas y base de datos.</p>
+          </div>
+          <div class="pestanas" role="tablist" aria-label="Series">
+            <button class="pestana" role="tab" id="tab-2026" aria-controls="panel-2026" aria-selected="true">Serie 2026 <small id="n26"></small></button>
+            <button class="pestana" role="tab" id="tab-2025" aria-controls="panel-2025" aria-selected="false" tabindex="-1">Serie 2025 <small id="n25"></small></button>
+          </div>
+          <div class="panel" id="panel-2026" role="tabpanel" aria-labelledby="tab-2026">
+            <p class="bajada">En 2025 medimos cómo se sentía Chile antes de votar. En 2026 medimos qué cambió.</p>
+            <div class="lista" id="lista-2026"></div>
+          </div>
+          <div class="panel panel-2025" id="panel-2025" role="tabpanel" aria-labelledby="tab-2025" hidden>
+            <p class="bajada">Ocho capítulos, de mayo de 2025 a enero de 2026.</p>
+            <div class="lista" id="lista-2025"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PRENSA ================= -->
+    <div class="vista" data-vista="prensa" hidden>
+      <div class="oscuro prensa-hero">
+        <div class="wrap">
+          <div class="carga" style="--p:85%"><i></i><b></b></div>
+          <h1 tabindex="-1">Clima Social en la prensa</h1>
+          <p class="bajada">Entrevistas, notas, columnas y menciones en televisión, radio, prensa escrita y medios digitales.</p>
+          <div class="cifras" id="cifras"></div>
         </div>
       </div>
-      <div class="breve" id="encuesta-breve" hidden>
-        <p class="mes" id="breve-mes"></p>
-        <h2 id="breve-pregunta"></h2>
-        <div class="opciones" id="breve-opciones" role="group" aria-labelledby="breve-pregunta"></div>
-        <p class="gracias" id="breve-estado" role="status"></p>
-      </div>
+      <div class="cinta" id="cinta" aria-label="Titulares destacados"></div>
+      <section class="clara">
+        <div class="wrap" id="prensa-cuerpo">
+          <div class="prensa-cols">
+            <div id="p-medios"><p class="bloque-t">Medios que han usado los datos</p><div class="muro" id="muro"></div></div>
+            <div id="p-caps"><p class="bloque-t">Cobertura por capítulo</p><div class="barras-cap" id="barras-cap"></div></div>
+          </div>
+          <div class="filtros" role="search" id="p-listado">
+            <label class="sr" for="f-texto">Buscar en prensa</label>
+            <input id="f-texto" type="search" placeholder="Buscar medio o titular…">
+            <label class="sr" for="f-tipo">Tipo de medio</label>
+            <select id="f-tipo"><option value="">Todos los formatos</option></select>
+            <label class="sr" for="f-cap">Capítulo</label>
+            <select id="f-cap"><option value="">Todos los capítulos</option></select>
+            <label class="sr" for="f-nota">Tipo de aparición</label>
+            <select id="f-nota"><option value="principal">Notas, entrevistas y columnas</option><option value="">Todas (incluye menciones)</option></select>
+            <button class="limpiar" id="f-limpiar" type="button">Limpiar</button>
+            <span class="cuenta" id="f-cuenta" role="status"></span>
+          </div>
+          <div id="lista-prensa"></div>
+          <div class="ver-mas"><button class="btn" id="ver-mas" type="button" hidden>Ver más apariciones</button></div>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <section id="podcast" class="podcast">
-    <div class="wrap grid">
-      <div>
-        <div class="carga" style="--p:70%"><i></i><b></b></div>
-        <h2>Podcast<br>«¿Qué dicen los datos?»</h2>
-        <p>Investigadoras e investigadores de la encuesta conversan sobre los resultados de cada capítulo.</p>
-        <div class="ctas" id="links-podcast"></div>
+    <!-- ================= DATOS ABIERTOS ================= -->
+    <div class="vista vista-datos" data-vista="datos" hidden>
+      <div class="wrap">
+        <span class="etiqueta-geek">/datos_abiertos</span>
+        <h1 tabindex="-1">Los datos de Clima Social, <span class="am">abiertos</span>.</h1>
+        <p>Bases, tablas, cuestionarios, manuales y fichas técnicas de cada capítulo. Descárgalos, cópialos o llévalos directo a tu código.</p>
+        <div class="terminal" aria-hidden="true">
+          <div class="barra"><i></i><i></i><i></i><span>climasocial@icsoh-udp: ~/datos</span></div>
+          <pre id="term"></pre>
+        </div>
+        <div class="stats" id="stats"></div>
+
+        <h2 id="d-catalogo">catálogo</h2>
+        <div class="grep">
+          <label for="grep">$ grep -i</label>
+          <input id="grep" type="search" placeholder="convivencia, 2025, ia, zip…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </div>
+        <div class="tabla-wrap">
+          <table class="cat">
+            <thead><tr><th>id</th><th>fecha</th><th>tema</th><th>archivos</th></tr></thead>
+            <tbody id="tabla-datos"></tbody>
+          </table>
+        </div>
+
+        <h2 id="d-codigo">úsalos en tu código</h2>
+        <div class="snip-ctrl">
+          <label class="sr" for="snip-base">Base de datos</label>
+          <select id="snip-base"></select>
+          <div class="lenguajes" role="tablist" aria-label="Lenguaje" id="lenguajes">
+            <button role="tab" data-l="bash" aria-selected="true">terminal</button>
+            <button role="tab" data-l="py" aria-selected="false">python</button>
+            <button role="tab" data-l="r" aria-selected="false">r</button>
+          </div>
+        </div>
+        <div class="codigo"><button class="copiar" id="copiar-snip" type="button">copiar</button><pre id="snip"></pre></div>
+        <p style="margin-top:10px;font-size:12.5px">El código descarga la base y lista los archivos que trae. El formato de cada archivo y sus variables están descritos en el manual de usuario del capítulo.</p>
+
+        <h2 id="d-json">catalogo.json</h2>
+        <p>Todo el catálogo en un solo archivo, para automatizar descargas.</p>
+        <p style="margin-top:12px"><button class="btn-geek" id="bajar-json" type="button">↓ descargar catalogo.json</button></p>
+        <details><summary>ver json</summary><pre id="json-prev"></pre></details>
+
+        <div class="aviso-geek">Antes de analizar, revisa el manual de usuario y la ficha técnica de cada capítulo. Si usas los datos, cita la Encuesta ICSOH-UDP y el capítulo correspondiente.</div>
       </div>
-      <div id="reproductor-podcast"></div>
     </div>
-  </section>
+
+    <!-- ================= EQUIPO ================= -->
+    <div class="vista" data-vista="equipo" hidden>
+      <section class="clara">
+        <div class="wrap">
+          <div class="cabeza">
+            <div class="carga" style="--p:60%"><i></i><b></b></div>
+            <h1 tabindex="-1">Equipo</h1>
+            <p class="bajada">Instituto de Investigación en Ciencias Sociales y Humanidades (ICSOH), Universidad Diego Portales.</p>
+          </div>
+          <div class="equipo" id="lista-equipo"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
 </div>
-
-<section id="capitulos" class="clara">
-  <div class="wrap">
-    <div class="cabeza">
-      <div class="carga" style="--p:40%"><i></i><b></b></div>
-      <h2>Capítulos</h2>
-    </div>
-    <div class="pestanas" role="tablist" aria-label="Series">
-      <button class="pestana" role="tab" id="tab-2026" aria-controls="panel-2026" aria-selected="true">Serie 2026</button>
-      <button class="pestana" role="tab" id="tab-2025" aria-controls="panel-2025" aria-selected="false" tabindex="-1">Serie 2025 <small>8 capítulos</small></button>
-    </div>
-    <div class="panel" id="panel-2026" role="tabpanel" aria-labelledby="tab-2026">
-      <p class="bajada">En 2025 medimos cómo se sentía Chile antes de votar. En 2026 medimos qué cambió.</p>
-      <div class="lista" id="lista-2026"></div>
-    </div>
-    <div class="panel panel-2025" id="panel-2025" role="tabpanel" aria-labelledby="tab-2025" hidden>
-      <p class="bajada">Ocho capítulos, de mayo de 2025 a enero de 2026.</p>
-      <div class="lista" id="lista-2025"></div>
-    </div>
-  </div>
-</section>
-
-<section id="suscribete" class="clara" hidden style="padding-top:0">
-  <div class="wrap">
-    <div class="suscribe">
-      <div>
-        <div class="carga" style="--p:60%"><i></i><b></b></div>
-        <h2>Mantente al tanto</h2>
-        <p>Te avisamos cuando salga un nuevo capítulo, informe o episodio del podcast. Sin spam.</p>
-      </div>
-      <form class="form" id="form-suscribe" novalidate>
-        <label>Nombre y apellido<input name="nombre" autocomplete="name" required></label>
-        <label>Correo electrónico<input name="correo" type="email" autocomplete="email" required></label>
-        <label class="ancho">Relación con el tema
-          <select name="relacion" required>
-            <option value="">Elige una opción</option>
-            <option>Estudiante de pregrado</option>
-            <option>Estudiante de posgrado</option>
-            <option>Académico/a o investigador/a</option>
-            <option>Periodista o medio de comunicación</option>
-            <option>Sector público</option>
-            <option>Organización de la sociedad civil</option>
-            <option>Sector privado</option>
-            <option>Otro</option>
-          </select>
-        </label>
-        <label><span>Institución u organización <span class="opc">(opcional)</span></span><input name="institucion" autocomplete="organization"></label>
-        <label><span>Cargo o carrera <span class="opc">(opcional)</span></span><input name="cargo" autocomplete="organization-title"></label>
-        <label class="check ancho"><input type="checkbox" name="acepto" required> Acepto recibir correos de Clima Social y que mis datos se usen solo para este fin. Puedo darme de baja cuando quiera.</label>
-        <button type="submit">Suscribirme</button>
-        <p class="estado" id="estado-form" role="status"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section id="equipo" class="clara" style="padding-top:0">
-  <div class="wrap">
-    <div class="cabeza">
-      <div class="carga" style="--p:60%"><i></i><b></b></div>
-      <h2>Equipo</h2>
-      <p class="bajada">Instituto de Investigación en Ciencias Sociales y Humanidades, Universidad Diego Portales.</p>
-    </div>
-    <div class="equipo" id="lista-equipo"></div>
-  </div>
-</section>
 
 <footer>
   <div class="pie-logos">
     <div class="wrap">
       <picture>
         <source media="(max-width:640px)" srcset="img/pie-firma-compacto-blanco-rojo.png">
-        <img src="img/pie-firma-blanco-rojo.png" alt="Universidad Diego Portales · ICSOH · Magíster en Métodos para la Investigación Social · Observatorio de Desigualdades UDP" width="880" height="50" loading="lazy">
+        <img src="img/pie-firma-blanco-rojo.png" alt="Universidad Diego Portales · ICSOH · Magíster en Métodos para la Investigación Social · Observatorio de Desigualdades UDP" width="880" height="50">
       </picture>
     </div>
   </div>
   <div class="pie-final">
     <div class="wrap">
       <div class="marca-pie">
-        <img src="img/logo-clima-texto-blanco.png" alt="Clima Social" width="160" height="16" loading="lazy">
+        <img src="img/logo-clima-texto-blanco.png" alt="Clima Social" width="150" height="15">
         <span>Documentos: <a href="https://icso.udp.cl/encuesta" target="_blank" rel="noopener">icso.udp.cl/encuesta</a></span>
       </div>
       <div class="redes" id="redes"></div>
     </div>
   </div>
 </footer>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="datos.js"></script>
+<script src="prensa.js"></script>
 <script>
+  /* ---------- utilidades ---------- */
+  const $ = id => document.getElementById(id);
   const ext = 'target="_blank" rel="noopener"';
-  const boton = (url, txt, cls="") => url ? `<a class="doc ${cls}" href="${encodeURI(url)}" ${ext}>${txt}</a>` : "";
-  const enlace = (url, html, cls, etiqueta="") => url ? `<a class="${cls}" href="${encodeURI(url)}" ${ext} ${etiqueta ? `aria-label="${etiqueta}"` : ""}>${html}</a>` : "";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const url = u => esc(encodeURI(u));
+  const local = location.protocol === "file:";
+  const boton = (u, txt, cls="") => u ? `<a class="doc ${cls}" href="${url(u)}" ${ext}>${txt}</a>` : "";
+  const enlace = (u, html, cls, etiqueta="") => u ? `<a class="${cls}" href="${url(u)}" ${ext} ${etiqueta ? `aria-label="${esc(etiqueta)}"` : ""}>${html}</a>` : "";
   const icono = (slug, color="white") => `<img src="https://cdn.simpleicons.org/${slug}/${color}" alt="" width="18" height="18" loading="lazy">`;
+  const handle = u => "@" + ((u || "").match(/@?([A-Za-z0-9_.]+)\/?$/) || [,""])[1].replace(/^@/, "");
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("ver"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("ver"), 1600); };
+  const copiar = (txt, msg="copiado ✓") => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast(msg)).catch(() => toast("no se pudo copiar"));
+  const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const todos = [...serie2026.map(c => ({...c, serie:2026})), ...serie2025.map(c => ({...c, serie:2025}))];
+  const capPorClave = Object.fromEntries(todos.map(c => [`${c.serie}-${c.cap}`, c]));
+  const nombreCap = k => { const c = capPorClave[k]; return c ? `${c.serie} · Cap. ${c.cap}` : k; };
 
-  // Ficha compacta de capítulo: informe como acción principal, podcast destacado, resto en desplegable
+  /* ---------- redes (lateral y pie) ---------- */
+  const redesHTML = () =>
+    enlace(SITIO.instagram, icono("instagram"), "", "Instagram de Clima Social") +
+    enlace(SITIO.tiktok, icono("tiktok"), "", "TikTok de Clima Social") +
+    enlace(SITIO.youtube, icono("youtube"), "", "YouTube de Clima Social") +
+    enlace(SITIO.spotify, icono("spotify"), "", "Podcast en Spotify") +
+    enlace(SITIO.x, icono("x"), "", "X de Clima Social") +
+    enlace(SITIO.linkedin, `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z'/%3E%3C/svg%3E" alt="" width="18" height="18">`, "", "LinkedIn de Clima Social");
+  $("redes").innerHTML = redesHTML();
+  $("redes-lat").innerHTML = redesHTML();
+
+  /* ---------- CAPÍTULOS ---------- */
   const ficha = (c, serie) => {
     const secundarios = [
       boton(c.comunicado, "Comunicado"), boton(c.nota, "Nota de resultados"),
@@ -331,11 +718,11 @@
     const p = Math.round(100 * c.cap / total);
     return `
     <article class="cap" id="cap-${serie}-${c.cap}">
-      <div class="top"><span class="num">${String(c.cap).padStart(2,"0")}</span><span class="fecha">Capítulo ${c.cap}<br>${c.fecha}</span></div>
+      <div class="top"><span class="num">${String(c.cap).padStart(2,"0")}</span><span class="fecha">Capítulo <b>${c.cap}</b><br>${esc(c.fecha)}</span></div>
       <div class="carga-cap" style="--p:${p}%"></div>
       <div class="cuerpo">
-        <h3>${c.titulo}</h3>
-        ${c.subtitulo ? `<p class="sub">${c.subtitulo}</p>` : ""}
+        <h3>${esc(c.titulo)}</h3>
+        ${c.subtitulo ? `<p class="sub">${esc(c.subtitulo)}</p>` : ""}
         <div class="acciones">
           ${boton(c.informe, "Leer informe", "principal")}
           ${boton(c.podcast, "▶ Episodio", "escuchar")}
@@ -345,60 +732,268 @@
       ${secundarios ? `<details class="mas-docs"><summary>Más documentos</summary><div class="acciones">${secundarios}</div></details>` : ""}
     </article>`;
   };
-  document.getElementById("lista-2026").innerHTML = serie2026.map(c => ficha(c, 2026)).join("");
-  document.getElementById("lista-2025").innerHTML = serie2025.map(c => ficha(c, 2025)).join("");
+  $("lista-2026").innerHTML = serie2026.map(c => ficha(c, 2026)).join("");
+  $("lista-2025").innerHTML = serie2025.map(c => ficha(c, 2025)).join("");
+  $("n26").textContent = serie2026.length + " capítulos";
+  $("n25").textContent = serie2025.length + " capítulos";
 
-  // Pestañas Serie 2026 / Serie 2025 (abre la correcta si el enlace apunta a un capítulo)
   const tabs = [...document.querySelectorAll(".pestana")];
-  const abrir = (tab, foco=false) => {
+  const abrirSerie = (serie, foco=false) => {
     tabs.forEach(t => {
-      const activa = t === tab;
+      const activa = t.id === "tab-" + serie;
       t.setAttribute("aria-selected", activa); t.tabIndex = activa ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !activa;
+      $(t.getAttribute("aria-controls")).hidden = !activa;
+      if (activa && foco) t.focus();
     });
-    if (foco) tab.focus();
   };
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => abrir(t));
+    t.addEventListener("click", () => { history.replaceState(null, "", "#/capitulos/" + t.id.slice(4)); abrirSerie(t.id.slice(4)); });
     t.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") abrir(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        history.replaceState(null, "", "#/capitulos/" + n.id.slice(4)); abrirSerie(n.id.slice(4), true);
+      }
     });
   });
-  const irAHash = () => {
-    const m = location.hash.match(/^#cap-(2025|2026)-\d+$/);
-    if (m) { abrir(document.getElementById("tab-" + m[1])); document.querySelector(location.hash)?.scrollIntoView(); }
-  };
-  irAHash(); window.addEventListener("hashchange", irAHash);
 
-  // Podcast: reproductor de Spotify + enlaces con logo
+  /* ---------- EQUIPO ---------- */
+  const iniciales = n => n.split(" ").map(p => p[0]).slice(0, 2).join("");
+  $("lista-equipo").innerHTML = equipo.map(p =>
+    `<article class="persona" id="p-${esc(p.nombre.toLowerCase().replace(/\s+/g,"-").normalize("NFD").replace(/[\u0300-\u036f]/g,""))}"><div class="ini" aria-hidden="true">${esc(iniciales(p.nombre))}</div><h3>${esc(p.nombre)}</h3><p>${esc(p.cargo)}</p></article>`).join("");
+  $("equipo-corto").innerHTML = equipo.map(p => `<span>${esc(p.nombre)}</span>`).join("");
+
+  /* ---------- PODCAST ---------- */
   const showId = (SITIO.spotify.match(/show\/([A-Za-z0-9]+)/) || [])[1];
   if (showId) {
-    document.getElementById("reproductor-podcast").innerHTML =
+    $("reproductor-podcast").innerHTML =
       `<iframe class="reproductor" title="Podcast ¿Qué dicen los datos? en Spotify" src="https://open.spotify.com/embed/show/${showId}?utm_source=generator&theme=0" height="${window.innerWidth < 760 ? 152 : 352}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   }
-  document.getElementById("links-podcast").innerHTML =
+  $("links-podcast").innerHTML =
     enlace(SITIO.spotify, icono("spotify") + "Escuchar en Spotify", "btn solido") +
     enlace(SITIO.youtube, icono("youtube") + "Ver en YouTube", "btn");
 
-  document.getElementById("redes").innerHTML =
-    enlace(SITIO.instagram, icono("instagram"), "", "Instagram de Clima Social") +
-    enlace(SITIO.tiktok, icono("tiktok"), "", "TikTok de Clima Social") +
-    enlace(SITIO.x, icono("x"), "", "X de Clima Social") +
-    enlace(SITIO.youtube, icono("youtube"), "", "YouTube de Clima Social") +
-    enlace(SITIO.spotify, icono("spotify"), "", "Podcast en Spotify");
+  /* ---------- REDES: gadgets de la portada (Instagram, TikTok y YouTube destacados) ---------- */
+  let redesCargadas = false;
+  const cargarRedes = () => {
+    if (redesCargadas) return; redesCargadas = true;
+    const R = (typeof REDES !== "undefined") ? REDES : {};
+    const respaldo = (nombre, u, txt, nota="") => `<div class="respaldo"><div class="grilla-falsa" aria-hidden="true">${"<i></i>".repeat(9)}</div><strong>${esc(nombre)}</strong><span>${txt}</span><a class="btn solido" href="${url(u)}" ${ext}>Ver perfil</a>${local && nota ? `<p class="nota-previa">${nota}</p>` : ""}</div>`;
 
-  document.getElementById("lista-equipo").innerHTML = equipo.map(p =>
-    `<div class="persona"><h4>${p.nombre}</h4><p>${p.cargo}</p></div>`).join("");
+    // Instagram: posts elegidos (Instagram no permite incrustar el perfil completo)
+    const ig = handle(SITIO.instagram);
+    $("ig-handle").textContent = ig; $("ig-seguir").href = SITIO.instagram;
+    const posts = (R.instagramPosts || []).map(u => (u.match(/instagram\.com\/(p|reel)\/([A-Za-z0-9_-]+)/) || [])).filter(m => m[2]).slice(0, 3);
+    $("ig-cuerpo").innerHTML = posts.length
+      ? `<div class="ig-posts">${posts.map(m => `<iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" title="Publicación de Instagram de Clima Social" loading="lazy" scrolling="no"></iframe>`).join("")}</div>`
+      : respaldo(ig, SITIO.instagram, "Carruseles y reels con los resultados de cada capítulo.", "Vista previa: pega 3 links de posts en <code>datos.js → REDES.instagramPosts</code> y aquí se verán los posts reales.");
 
-  // Envío a Google Forms (sin salir del sitio)
-  const local = location.protocol === "file:";
-  const enviar = (accion, pares) => {
-    const datos = new FormData();
-    for (const [id, valor] of pares) datos.append(id, valor);
-    return fetch(accion, { method: "POST", mode: "no-cors", body: datos });
+    // TikTok: perfil con últimos videos (embed oficial de creador)
+    const tt = handle(SITIO.tiktok).slice(1);
+    $("tt-handle").textContent = "@" + tt; $("tt-seguir").href = SITIO.tiktok;
+    $("tt-cuerpo").innerHTML = `<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${esc(tt)}" data-unique-id="${esc(tt)}" data-embed-type="creator" style="max-width:780px;min-width:0;">
+      <section>${respaldo("@" + tt, SITIO.tiktok, "Los datos de cada capítulo en video corto.")}</section></blockquote>`;
+    const s = document.createElement("script"); s.async = true; s.src = "https://www.tiktok.com/embed.js"; document.body.appendChild(s);
+
+    // YouTube: video destacado o últimos videos del canal
+    $("yt-handle").textContent = handle(SITIO.youtube); $("yt-seguir").href = SITIO.youtube + "?sub_confirmation=1";
+    const yt = (R.youtubeVideo || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
+    const canal = (R.youtubeCanal || "").replace(/^UC/, "UU");
+    const srcYt = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : canal ? `https://www.youtube-nocookie.com/embed/videoseries?list=${canal}` : "";
+    $("yt-cuerpo").innerHTML = srcYt
+      ? `<iframe class="yt-lista" src="${srcYt}" title="Videos de Clima Social en YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : respaldo(handle(SITIO.youtube), SITIO.youtube, "Episodios completos del podcast.");
+
+    // Resto de redes: tarjetas compactas
+    const mini = (u, slug, fondo, nombre, txt) => u ? `<a class="mini" href="${url(u)}" ${ext}><span class="ico" style="background:${fondo}">${icono(slug)}</span><span><b>${nombre}</b><span>${txt}</span></span></a>` : "";
+    $("redes-mini").innerHTML =
+      mini(SITIO.spotify, "spotify", "#1DB954", "Spotify", "Escucha «¿Qué dicen los datos?»") +
+      mini(SITIO.x, "x", "#000", "X", handle(SITIO.x)) +
+      (SITIO.linkedin ? `<a class="mini" href="${url(SITIO.linkedin)}" ${ext}><span class="ico" style="background:#0A66C2">${$("redes").querySelector('a[aria-label^="LinkedIn"]').innerHTML}</span><span><b>LinkedIn</b><span>Novedades del proyecto</span></span></a>` : "");
   };
 
-  // Encuesta breve de la portada
+  /* ---------- PRENSA ---------- */
+  const TIPOS = {
+    "TV": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 3l4 3 4-3"/>',
+    "Radio": '<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="15.5" cy="14" r="3"/><path d="M6 12h4M6 16h4M6 8l12-4"/>',
+    "Prensa escrita": '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h4"/>',
+    "Digital": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>',
+    "Podcast": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'
+  };
+  const notas = ((typeof prensa !== "undefined") ? prensa : []).filter(n => local || !n.ejemplo).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const PRINCIPAL = new Set(["Nota", "Entrevista", "Columna"]);   /* lo que se muestra al entrar; las menciones se ven con el filtro */
+  const filtro = { texto: "", tipo: "", cap: "", medio: "", nota: "principal" };
+  let visibles = 15;
+  const contarAnimado = (el, fin) => {
+    const t0 = performance.now(), dur = 900;
+    const paso = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  };
+  const pintarPrensa = (animar=false) => {
+    if (!notas.length) {
+      $("cifras").innerHTML = ""; $("cinta").hidden = true;
+      $("prensa-cuerpo").innerHTML = `<div class="vacio">Pronto publicaremos aquí las apariciones de Clima Social en prensa, radio y TV.</div>`;
+      return;
+    }
+    // Cifras
+    const medios = [...new Set(notas.map(n => n.medio))];
+    const caps = [...new Set(notas.map(n => n.capitulo).filter(Boolean))];
+    const entrevistas = notas.filter(n => n.nota === "Entrevista").length;
+    $("cifras").innerHTML = `
+      <div><b data-n="${notas.length}">${notas.length}</b><span>apariciones en prensa</span></div>
+      <div><b data-n="${medios.length}">${medios.length}</b><span>medios distintos</span></div>
+      <div><b data-n="${entrevistas}">${entrevistas}</b><span>entrevistas al equipo</span></div>
+      <div><b data-n="${caps.length}">${caps.length}</b><span>capítulos con cobertura</span></div>`;
+    if (animar) $("cifras").querySelectorAll("b[data-n]").forEach(b => contarAnimado(b, +b.dataset.n));
+    // Cinta de titulares
+    const dest = notas.filter(n => n.destacado).slice(0, 24);
+    $("cinta").hidden = !dest.length;
+    const item = n => n.url ? `<a href="${url(n.url)}" ${ext}><b>${esc(n.medio)}</b>${esc(n.titulo)}</a>` : `<a><b>${esc(n.medio)}</b>${esc(n.titulo)}</a>`;
+    const serieCinta = dest.map(item).join("");
+    $("cinta").innerHTML = `<div class="pista">${serieCinta}${serieCinta}</div>`;
+    // Muro de medios (tamaño según apariciones)
+    const porMedio = medios.map(m => [m, notas.filter(n => n.medio === m).length]).sort((a, b) => b[1] - a[1]);
+    const iHoy = porMedio.findIndex(([m]) => m.startsWith("Red Hoy"));   /* Red Hoy va después de La Segunda y El Mostrador */
+    if (iHoy > -1 && iHoy < 2) porMedio.splice(2, 0, ...porMedio.splice(iHoy, 1));
+    const max = Math.max(...porMedio.filter(([m]) => !m.startsWith("Red Hoy")).map(x => x[1])), TOPE = 32;
+    $("muro").innerHTML = porMedio.slice(0, TOPE).map(([m, k]) => `<button type="button" data-medio="${esc(m)}" aria-pressed="${filtro.medio === m}" style="font-size:${13 + 9 * Math.min(1, k / max)}px">${esc(m)}<sup>${k}</sup></button>`).join("") + (porMedio.length > TOPE ? `<span style="font-size:13px;color:var(--gris)">y ${porMedio.length - TOPE} medios más</span>` : "");
+    $("muro").querySelectorAll("button").forEach(b => b.onclick = () => { filtro.medio = filtro.medio === b.dataset.medio ? "" : b.dataset.medio; visibles = 15; pintarPrensa(); });
+    // Barras por capítulo
+    const porCap = caps.map(k => [k, notas.filter(n => n.capitulo === k).length]).sort((a, b) => b[0].localeCompare(a[0], "es", {numeric:true}));
+    const maxC = Math.max(...porCap.map(x => x[1]));
+    $("barras-cap").innerHTML = porCap.map(([k, n]) => `<button type="button" data-cap="${esc(k)}" aria-pressed="${filtro.cap === k}" title="${esc(capPorClave[k]?.titulo || "")}"><span>${esc(nombreCap(k))}</span><i style="--p:${Math.round(100 * n / maxC)}%"></i><b>${n}</b></button>`).join("");
+    $("barras-cap").querySelectorAll("button").forEach(b => b.onclick = () => { filtro.cap = filtro.cap === b.dataset.cap ? "" : b.dataset.cap; $("f-cap").value = filtro.cap; visibles = 15; pintarPrensa(); });
+    // Selects
+    if ($("f-tipo").options.length === 1) {
+      [...new Set(notas.map(n => n.tipo))].forEach(t => $("f-tipo").add(new Option(t, t)));
+      Object.entries(notas.reduce((o, n) => (n.nota && (o[n.nota] = (o[n.nota] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).forEach(([t, k]) => $("f-nota").add(new Option(`${t} (${k})`, t)));
+      caps.sort().reverse().forEach(k => $("f-cap").add(new Option(nombreCap(k) + " · " + (capPorClave[k]?.titulo || ""), k)));
+    }
+    // Lista filtrada, agrupada por mes
+    const q = filtro.texto.toLowerCase();
+    const res = notas.filter(n =>
+      (!q || (n.medio + " " + n.titulo + " " + (n.vocero || "")).toLowerCase().includes(q)) &&
+      (!filtro.tipo || n.tipo === filtro.tipo) && (!filtro.nota || (filtro.nota === "principal" ? PRINCIPAL.has(n.nota) : n.nota === filtro.nota)) && (!filtro.cap || n.capitulo === filtro.cap) && (!filtro.medio || n.medio === filtro.medio));
+    $("f-cuenta").textContent = `${res.length} de ${notas.length}`;
+    const grupos = {};
+    res.slice(0, visibles).forEach(n => (grupos[n.fecha.slice(0, 7)] ||= []).push(n));
+    $("lista-prensa").innerHTML = res.length ? Object.entries(grupos).map(([ym, ns]) => {
+      const [a, m] = ym.split("-");
+      return `<div class="mes-grupo"><h3>${MESES[+m-1]} ${a}</h3>${ns.map(n => {
+        const [, mm, dd] = n.fecha.split("-");
+        const tag = n.url ? "a" : "div";
+        return `<${tag} class="aparicion" ${n.url ? `href="${url(n.url)}" ${ext}` : ""}>
+          <span class="dia">${+dd}<small>${MESES[+mm-1].slice(0,3)}</small></span>
+          <span class="tipo"><svg viewBox="0 0 24 24" aria-hidden="true">${TIPOS[n.tipo] || TIPOS.Digital}</svg>${esc(n.tipo)}</span>
+          <span><span class="medio">${esc(n.medio)}</span>${n.ejemplo ? '<span class="ej">EJEMPLO</span>' : ""}${n.nota ? ` · <span class="nota-t">${esc(n.nota)}${n.vocero ? " con " + esc(n.vocero) : ""}</span>` : ""}<br><span class="tit">${esc(n.titulo)}</span>${n.url ? ' <span class="ext" aria-hidden="true">↗</span>' : ""}</span>
+          ${n.capitulo ? `<span class="etq">${esc(nombreCap(n.capitulo))}</span>` : "<span></span>"}
+        </${tag}>`;}).join("")}</div>`;
+    }).join("") : `<div class="vacio">No hay apariciones con esos filtros.</div>`;
+    $("ver-mas").hidden = res.length <= visibles;
+  };
+  $("f-texto").addEventListener("input", e => { filtro.texto = e.target.value; visibles = 15; pintarPrensa(); });
+  $("f-tipo").addEventListener("change", e => { filtro.tipo = e.target.value; visibles = 15; pintarPrensa(); });
+  $("f-nota").addEventListener("change", e => { filtro.nota = e.target.value; visibles = 15; pintarPrensa(); });
+  $("f-cap").addEventListener("change", e => { filtro.cap = e.target.value; visibles = 15; pintarPrensa(); });
+  $("f-limpiar").addEventListener("click", () => { Object.keys(filtro).forEach(k => filtro[k] = ""); $("f-texto").value = ""; $("f-tipo").value = ""; $("f-cap").value = ""; filtro.nota = "principal"; $("f-nota").value = "principal"; visibles = 15; pintarPrensa(); });
+  $("ver-mas").addEventListener("click", () => { visibles += 15; pintarPrensa(); });
+
+  /* ---------- DATOS ABIERTOS ---------- */
+  const extension = u => ((u || "").split("?")[0].match(/\.([a-z0-9]+)$/i) || [,""])[1].toLowerCase();
+  const TIPOS_ARCH = [["base","base"],["tablas","tablas"],["cuestionario","cuestionario"],["manual","manual"],["ficha","ficha_tecnica"],["informe","informe"]];
+  const idCap = c => `S${String(c.serie).slice(2)}-C${String(c.cap).padStart(2,"0")}`;
+  const filas = todos.map(c => ({
+    c, id: idCap(c),
+    archivos: TIPOS_ARCH.filter(([k]) => c[k]).map(([k, nombre]) => ({ k, nombre, url: c[k], ext: extension(c[k]) }))
+  }));
+  const archTodos = filas.flatMap(f => f.archivos);
+  const fechaMasAntigua = serie2025[serie2025.length - 1].fecha.toLowerCase();
+  $("stats").innerHTML = [
+    [todos.length, "capítulos"], [archTodos.filter(a => a.k === "base").length, "bases de datos"],
+    [archTodos.filter(a => a.k === "tablas").length, "tablas"], [archTodos.filter(a => a.k === "cuestionario").length, "cuestionarios"],
+    [archTodos.length, "archivos en total"]
+  ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+  const pintarTabla = (q="") => {
+    q = q.toLowerCase().trim();
+    const res = filas.filter(f => !q || [f.id, f.c.fecha, f.c.titulo, f.c.subtitulo, f.c.serie, ...f.archivos.map(a => a.nombre + "." + a.ext)].join(" ").toLowerCase().includes(q));
+    $("tabla-datos").innerHTML = res.length ? res.map(f => `<tr>
+      <td class="id">${f.id}</td><td class="fe">${esc(f.c.fecha.toLowerCase())}</td><td class="tema">${esc(f.c.titulo)}</td>
+      <td><div class="archivos">${f.archivos.filter(a => a.k !== "informe").map(a =>
+        `<span class="arch ${a.k === "base" ? "base" : ""}"><a href="${url(a.url)}" ${ext} title="${esc(a.nombre)} · ${esc(f.c.titulo)}">${a.nombre}<em>.${a.ext}</em></a><button type="button" data-copiar="${url(a.url)}" aria-label="Copiar enlace de ${esc(a.nombre)} ${f.id}" title="copiar url">⧉</button></span>`).join("") || '<span class="sin">— sin archivos aún —</span>'}</div></td>
+    </tr>`).join("") : `<tr><td colspan="4" class="sin">grep: sin coincidencias para «${esc(q)}»</td></tr>`;
+  };
+  pintarTabla();
+  $("grep").addEventListener("input", e => pintarTabla(e.target.value));
+  $("tabla-datos").addEventListener("click", e => { const b = e.target.closest("button[data-copiar]"); if (b) copiar(b.dataset.copiar, "url copiada ✓"); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && vistaActual === "datos" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("grep").focus(); }
+  });
+
+  // Snippets
+  const conBase = filas.filter(f => f.archivos.some(a => a.k === "base"));
+  $("snip-base").innerHTML = conBase.map(f => `<option value="${f.id}">${f.id} · ${esc(f.c.titulo)}</option>`).join("");
+  let lenguaje = "bash";
+  const pintarSnip = () => {
+    const f = conBase.find(x => x.id === $("snip-base").value) || conBase[0];
+    if (!f) return;
+    const u = encodeURI(f.archivos.find(a => a.k === "base").url), arch = `clima_social_${f.id}.zip`;
+    const C = {
+      bash: `# ${f.id} · ${f.c.titulo}\ncurl -L -o ${arch} "${u}"\nunzip -l ${arch}          # lista lo que trae la base\nunzip ${arch} -d ${f.id}/`,
+      py: `# ${f.id} · ${f.c.titulo}\nimport urllib.request, zipfile\n\nurl = "${u}"\nurllib.request.urlretrieve(url, "${arch}")\n\nwith zipfile.ZipFile("${arch}") as z:\n    print(z.namelist())        # lista lo que trae la base\n    z.extractall("${f.id}")`,
+      r: `# ${f.id} · ${f.c.titulo}\nurl <- "${u}"\ndownload.file(url, "${arch}", mode = "wb")\n\nunzip("${arch}", list = TRUE)   # lista lo que trae la base\nunzip("${arch}", exdir = "${f.id}")`
+    };
+    $("snip").dataset.raw = C[lenguaje];
+    $("snip").innerHTML = esc(C[lenguaje]).replace(/(#[^\n]*)/g, '<span class="tok-c">$1</span>').replace(/(&quot;[^\n]*?&quot;)/g, '<span class="tok-s">$1</span>').replace(/\b(import|with|as|curl|unzip|download\.file)\b/g, '<span class="tok-k">$1</span>');
+  };
+  $("snip-base").addEventListener("change", pintarSnip);
+  $("lenguajes").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    lenguaje = b.dataset.l; $("lenguajes").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); pintarSnip();
+  }));
+  $("copiar-snip").addEventListener("click", () => copiar($("snip").dataset.raw));
+  pintarSnip();
+
+  // catalogo.json
+  const catalogo = {
+    fuente: "Clima Social · Encuesta ICSOH-UDP", repositorio: SITIO.repositorio, generado: new Date().toISOString().slice(0, 10),
+    capitulos: filas.map(f => ({ id: f.id, serie: f.c.serie, capitulo: f.c.cap, fecha: f.c.fecha, titulo: f.c.titulo,
+      archivos: Object.fromEntries(f.archivos.map(a => [a.nombre, encodeURI(a.url)])) }))
+  };
+  const jsonTxt = JSON.stringify(catalogo, null, 2);
+  $("json-prev").textContent = jsonTxt;
+  $("bajar-json").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([jsonTxt], { type: "application/json" })); a.download = "catalogo_clima_social.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast("catalogo.json descargado ✓");
+  });
+
+  // Terminal que se escribe sola
+  let terminalHecha = false;
+  const escribirTerminal = () => {
+    if (terminalHecha) return; terminalHecha = true;
+    const ultimo = serie2026[0];
+    const lineas = [
+      ["cmd", "whoami"], ["out", "encuesta-icsoh-udp  # clima social de chile"],
+      ["cmd", "ls datos/ | wc -l"], ["out", `${archTodos.length} archivos · ${todos.length} capítulos · desde ${fechaMasAntigua}`],
+      ["cmd", "cat ultimo_capitulo.txt"], ["out", `${idCap({...ultimo, serie:2026})} · ${ultimo.fecha.toLowerCase()} · ${ultimo.titulo}`],
+      ["cmd", "./abrir --todo"], ["ok", "✓ descarga libre: bases, tablas y cuestionarios"]
+    ];
+    const pre = $("term"), reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fmt = ([t, s]) => t === "cmd" ? `<span class="pr">$</span> ${esc(s)}` : t === "ok" ? `<span class="ok">${esc(s)}</span>` : `<span class="co">${esc(s)}</span>`;
+    if (reducido) { pre.innerHTML = lineas.map(fmt).join("\n") + `\n<span class="pr">$</span> <span class="cur"></span>`; return; }
+    let i = 0, j = 0, hecho = "";
+    const tic = () => {
+      if (i >= lineas.length) { pre.innerHTML = hecho + `<span class="pr">$</span> <span class="cur"></span>`; return; }
+      const [t, s] = lineas[i];
+      if (t !== "cmd") { hecho += fmt(lineas[i]) + "\n"; i++; pre.innerHTML = hecho; return setTimeout(tic, 260); }
+      j++; pre.innerHTML = hecho + `<span class="pr">$</span> ${esc(s.slice(0, j))}<span class="cur"></span>`;
+      if (j >= s.length) { hecho += fmt(lineas[i]) + "\n"; i++; j = 0; return setTimeout(tic, 320); }
+      setTimeout(tic, 38);
+    };
+    tic();
+  };
+
+  /* ---------- Envío a Google Forms (encuesta breve y suscripción) ---------- */
+  const enviar = (accion, pares) => { const d = new FormData(); for (const [id, v] of pares) d.append(id, v); return fetch(accion, { method: "POST", mode: "no-cors", body: d }); };
   const iconosClima = {
     "Despejado": '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
     "Nubosidad parcial": '<circle cx="9" cy="8.5" r="3.5"/><path d="M9 2v1.2M3.2 8.5H2M4.6 4.1l.9.9M13.4 4.1l-.9.9"/><path d="M8 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6.8A3.1 3.1 0 0 0 8 20z"/>',
@@ -408,13 +1003,11 @@
   };
   const eb = (typeof ENCUESTA_BREVE !== "undefined") ? ENCUESTA_BREVE : null;
   if (eb && (eb.accion || local)) {
-    document.getElementById("encuesta-breve").hidden = false;
-    document.getElementById("breve-mes").textContent = eb.mes;
-    document.getElementById("breve-pregunta").textContent = eb.pregunta;
-    const caja = document.getElementById("breve-opciones"), estado = document.getElementById("breve-estado");
-    const clave = "climasocial-voto-" + eb.mes;
+    $("encuesta-breve").hidden = false;
+    $("breve-mes").textContent = eb.mes; $("breve-pregunta").textContent = eb.pregunta;
+    const caja = $("breve-opciones"), estado = $("breve-estado"), clave = "climasocial-voto-" + eb.mes;
     let yaVoto = null; try { yaVoto = localStorage.getItem(clave); } catch (e) {}
-    caja.innerHTML = eb.opciones.map(o => `<button type="button" class="opcion" aria-pressed="${o === yaVoto}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconosClima[o] || ""}</svg>${o}</button>`).join("");
+    caja.innerHTML = eb.opciones.map(o => `<button type="button" class="opcion" aria-pressed="${o === yaVoto}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconosClima[o] || ""}</svg>${esc(o)}</button>`).join("");
     if (yaVoto) estado.textContent = "Gracias, ya registramos tu respuesta de este mes.";
     caja.querySelectorAll(".opcion").forEach(b => b.addEventListener("click", () => {
       if (yaVoto) return;
@@ -422,16 +1015,13 @@
       caja.querySelectorAll(".opcion").forEach(x => x.setAttribute("aria-pressed", x === b));
       try { localStorage.setItem(clave, yaVoto); } catch (e) {}
       if (!eb.accion) { estado.textContent = "Vista previa: la encuesta aún no está conectada."; return; }
-      enviar(eb.accion, [[eb.campo, yaVoto]]).then(() => { estado.textContent = "¡Gracias! Tu respuesta quedó registrada."; })
-        .catch(() => { estado.textContent = "No se pudo enviar. Intenta de nuevo."; });
+      enviar(eb.accion, [[eb.campo, yaVoto]]).then(() => { estado.textContent = "¡Gracias! Tu respuesta quedó registrada."; }).catch(() => { estado.textContent = "No se pudo enviar. Intenta de nuevo."; });
     }));
   }
-
-  // Mantente al tanto
   const cfg = (typeof FORMULARIO !== "undefined") ? FORMULARIO : {};
   if (cfg.accion || local) {
-    document.getElementById("suscribete").hidden = false;
-    const f = document.getElementById("form-suscribe"), estado = document.getElementById("estado-form");
+    $("suscribete").hidden = false;
+    const f = $("form-suscribe"), estado = $("estado-form");
     f.addEventListener("submit", e => {
       e.preventDefault();
       if (!f.checkValidity()) { estado.textContent = "Revisa los campos obligatorios."; f.reportValidity(); return; }
@@ -443,25 +1033,80 @@
     });
   }
 
-  // Logo secundario del encabezado: aparece al pasar la portada
-  const hero = document.getElementById("inicio");
-  new IntersectionObserver(([e]) => document.body.classList.toggle("bajo", !e.isIntersecting), { rootMargin: "-60px 0px 0px 0px", threshold: 0.35 }).observe(hero);
+  /* ---------- Menú principal en celular ---------- */
+  const nav = $("nav-top"), btnMenu = document.querySelector(".menu-btn");
+  const menuMovil = abierto => { nav.classList.toggle("abierto", abierto); btnMenu.setAttribute("aria-expanded", abierto); btnMenu.textContent = abierto ? "Cerrar" : "Menú"; };
+  btnMenu.addEventListener("click", () => menuMovil(!nav.classList.contains("abierto")));
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuMovil(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") menuMovil(false); });
 
-  // Menú móvil
-  const menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
-  const cerrarMenu = () => { menu.classList.remove("abierto"); menuBtn.setAttribute("aria-expanded", "false"); };
-  menuBtn.addEventListener("click", () => {
-    const abierto = menu.classList.toggle("abierto");
-    menuBtn.setAttribute("aria-expanded", abierto);
-  });
-  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrarMenu));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarMenu(); });
+  /* ---------- Menú lateral de apoyo: índice de la sección activa ---------- */
+  const slug = n => n.toLowerCase().replace(/\s+/g, "-").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const capItems = (serie, lista) => lista.map(c => ({ id: `cap-${serie}-${c.cap}`, txt: c.titulo, num: String(c.cap).padStart(2, "0"), serie }));
+  const INDICES = {
+    inicio: () => [{ id: "inicio", txt: "Portada" }, { id: "podcast", txt: "Podcast" }, { id: "redes-sec", txt: "Redes sociales" }, { id: "equipo-sec", txt: "Equipo" }, ...(!$("suscribete").hidden ? [{ id: "suscribete", txt: "Mantente al tanto" }] : [])],
+    capitulos: () => [{ grupo: "Serie 2026" }, ...capItems(2026, serie2026), { grupo: "Serie 2025" }, ...capItems(2025, serie2025)],
+    prensa: () => [{ id: "cifras", txt: "Cifras" }, { id: "p-medios", txt: "Medios" }, { id: "p-caps", txt: "Cobertura por capítulo" }, { id: "p-listado", txt: "Todas las apariciones" }],
+    datos: () => [{ id: "term", txt: "Resumen" }, { id: "d-catalogo", txt: "Catálogo" }, { id: "d-codigo", txt: "Úsalos en tu código" }, { id: "d-json", txt: "catalogo.json" }],
+    equipo: () => equipo.map(p => ({ id: "p-" + slug(p.nombre), txt: p.nombre }))
+  };
+  let espia = null;
+  const pintarIndice = vista => {
+    const items = (INDICES[vista] || (() => []))();
+    $("lat-titulo").textContent = { inicio: "Inicio", capitulos: "Capítulos", prensa: "Prensa", datos: "Datos abiertos", equipo: "Equipo" }[vista] || "En esta sección";
+    $("indice").innerHTML = items.map(it => it.grupo ? `<li class="grupo">${esc(it.grupo)}</li>` :
+      `<li><button type="button" data-ir="${it.id}" ${it.serie ? `data-serie="${it.serie}"` : ""}>${it.num ? `<b>${it.num}</b>` : ""}<span>${esc(it.txt)}</span></button></li>`).join("");
+    $("indice").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.serie) { history.replaceState(null, "", "#/capitulos/" + b.dataset.serie); abrirSerie(b.dataset.serie); }
+      $(b.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    // resalta el ítem visible
+    espia?.disconnect();
+    const botones = [...$("indice").querySelectorAll("button")];
+    espia = new IntersectionObserver(ents => ents.forEach(e => { if (e.isIntersecting) botones.forEach(b => b.classList.toggle("activo", b.dataset.ir === e.target.id)); }), { rootMargin: `-${70}px 0px -60% 0px` });
+    botones.forEach(b => { const el = $(b.dataset.ir); if (el) espia.observe(el); });
+    document.body.classList.toggle("vista-geek-activa", vista === "datos");
+  };
 
-  // Altura para iframe (opcional: el sitio que la incrusta puede escuchar este mensaje)
-  const avisarAltura = () => parent.postMessage({climaSocialAltura: document.documentElement.scrollHeight}, "*");
+  /* ---------- Rutas: #/inicio · #/inicio/podcast · #/capitulos/2025 · #/prensa · #/datos · #/equipo ---------- */
+  let vistaActual = "";
+  const avisarAltura = () => parent.postMessage({ climaSocialAltura: document.documentElement.scrollHeight }, "*");
+  const enrutar = () => {
+    let h = location.hash;
+    // enlaces antiguos
+    const viejoCap = h.match(/^#cap-(2025|2026)-\d+$/);
+    if (viejoCap) h = `#/capitulos/${viejoCap[1]}`;
+    if (h === "#podcast") h = "#/inicio/podcast";
+    if (["#capitulos","#equipo"].includes(h)) h = "#/" + h.slice(1);
+    const [, vista = "inicio", extra = ""] = h.match(/^#\/([a-z]+)\/?([a-z0-9]*)/) || [];
+    const destino = document.querySelector(`.vista[data-vista="${vista}"]`) ? vista : "inicio";
+    const cambio = destino !== vistaActual;
+    vistaActual = destino;
+    document.querySelectorAll(".vista").forEach(v => v.hidden = v.dataset.vista !== destino);
+    document.querySelectorAll(".nav-top a[data-ruta]").forEach(a => {
+      const activo = (a.dataset.ruta === destino && !(destino === "inicio" && extra === "podcast")) || (a.dataset.ruta === "podcast" && destino === "inicio" && extra === "podcast");
+      activo ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    });
+    if (destino === "capitulos") abrirSerie(extra === "2025" ? "2025" : "2026");
+    if (destino === "inicio") cargarRedes();
+    if (destino === "prensa") pintarPrensa(cambio);
+    if (destino === "datos") escribirTerminal();
+    pintarIndice(destino);
+    document.title = { inicio: "Clima Social", capitulos: "Capítulos · Clima Social", prensa: "Prensa · Clima Social", datos: "Datos abiertos · Clima Social", equipo: "Equipo · Clima Social" }[destino] + " · Observatorio de Desigualdades UDP";
+    // posición: tarjeta de capítulo, podcast o arriba
+    if (viejoCap) document.querySelector(location.hash)?.scrollIntoView();
+    else if (extra === "podcast") $("podcast").scrollIntoView();
+    else if (cambio) { window.scrollTo(0, 0); document.querySelector(`.vista[data-vista="${destino}"] h1`)?.focus({ preventScroll: true }); }
+    parent.postMessage({ climaSocialVista: destino, climaSocialSubir: true }, "*");
+    avisarAltura();
+  };
+  window.addEventListener("hashchange", enrutar);
+  enrutar();
+
+  // Altura para iframe (el sitio que lo incrusta puede escuchar estos mensajes)
   window.addEventListener("load", avisarAltura);
   new ResizeObserver(avisarAltura).observe(document.body);
 </script>
-  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"91590b0bcb5687e7821a2ecc210dc1d3"})});</script>
+<script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"91590b0bcb5687e7821a2ecc210dc1d3"})});</script>
 </body>
 </html>
